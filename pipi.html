@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerMonitor 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFF8FA;
+            --card: #FFFFFF;
+            --sakura-light: #FFE5EA;
+            --sakura: #FFB3C1;
+            --sakura-dark: #FF8FA3;
+            --text: #5A454D;
+            --text-muted: #8A757E;
+            --shadow: 0 6px 20px rgba(255, 143, 163, 0.12);
+            --shadow-inset: inset 2px 2px 6px rgba(255, 143, 163, 0.08), inset -2px -2px 6px #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Sakura Petals */
+        .sakura-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            width: 14px; height: 14px;
+            background: radial-gradient(circle at 30% 30%, var(--sakura) 0%, var(--sakura-light) 80%);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.55;
+            animation: fall 12s ease-in-out infinite;
+        }
+        .petal:nth-child(1) { left: 8%;  animation-delay: 0s;  animation-duration: 13s; }
+        .petal:nth-child(2) { left: 22%; animation-delay: 3s;  animation-duration: 15s; }
+        .petal:nth-child(3) { left: 48%; animation-delay: 1s;  animation-duration: 12s; }
+        .petal:nth-child(4) { left: 68%; animation-delay: 4s;  animation-duration: 14s; }
+        .petal:nth-child(5) { left: 88%; animation-delay: 2s;  animation-duration: 16s; }
+
+        @keyframes fall {
+            0%   { transform: translateY(-10vh) rotate(0deg) scale(0.9); opacity: 0; }
+            10%  { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(280deg) scale(0.7); opacity: 0; }
+        }
+
+        /* Twinkling Stars */
+        .star {
+            position: fixed;
+            width: 4px; height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 2px rgba(255, 179, 193, 0.6);
+            animation: twinkle 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star:nth-child(1) { top: 15%; left: 12%; animation-delay: 0s; }
+        .star:nth-child(2) { top: 25%; left: 85%; animation-delay: 1s; }
+        .star:nth-child(3) { top: 70%; left: 5%; animation-delay: 2s; }
+        .star:nth-child(4) { top: 80%; left: 90%; animation-delay: 0.5s; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .wrap {
+            max-width: 740px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 36px;
+            animation: floatHeader 4s ease-in-out infinite;
+        }
+        @keyframes floatHeader {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--sakura-dark);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        /* Cute Cat SVG */
+        .cat-wrapper {
+            text-align: center;
+            margin: 18px 0 28px;
+        }
+        .cat-svg {
+            width: 90px;
+            height: 90px;
+            animation: catBob 2.5s ease-in-out infinite;
+        }
+        @keyframes catBob {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+        .cat-paw {
+            transform-origin: center;
+            animation: wavePaw 1.8s ease-in-out infinite;
+        }
+        @keyframes wavePaw {
+            0%, 100% { transform: rotate(0deg); }
+            30%, 70% { transform: rotate(-15deg); }
+        }
+
+        /* Card Base with Corner Decor */
+        .k-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 26px 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+            border: 1.5px solid var(--sakura-light);
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .k-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(255, 143, 163, 0.18);
+        }
+        /* Corner flowers */
+        .k-card::before, .k-card::after {
+            content: "🌸";
+            position: absolute;
+            font-size: 1rem;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .k-card::before { top: 10px; left: 14px; }
+        .k-card::after { top: 10px; right: 14px; transform: scaleX(-1); }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--sakura-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .feat {
+            background: var(--sakura-light);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feat::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--sakura-light), var(--sakura), var(--sakura-light));
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .feat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(255, 143, 163, 0.15);
+        }
+        .feat:hover::before { opacity: 1; }
+        .feat strong {
+            display: block;
+            color: var(--sakura-dark);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .step {
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            border: 1.5px dashed var(--sakura);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .step:hover {
+            transform: translateY(-3px);
+            border-color: var(--sakura-dark);
+        }
+        .step-icon {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            display: block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+        .step:nth-child(2) .step-icon { animation-delay: 0.3s; }
+        .step:nth-child(3) .step-icon { animation-delay: 0.6s; }
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .step strong { display: block; margin-bottom: 2px; }
+        .step span { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* FAQ */
+        .faq-item {
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--sakura-light);
+            animation: dashPulse 3s ease-in-out infinite;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        @keyframes dashPulse {
+            0%, 100% { border-bottom-color: var(--sakura-light); }
+            50% { border-bottom-color: var(--sakura); }
+        }
+        .faq-q {
+            font-weight: 700;
+            color: var(--sakura-dark);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .faq-a { color: var(--text); font-size: 0.93rem; }
+
+        /* Tech Pill */
+        .tech-pill {
+            display: inline-block;
+            background: var(--sakura-light);
+            color: var(--sakura-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-top: 14px;
+            box-shadow: var(--shadow-inset);
+            animation: pillGlow 3s ease-in-out infinite;
+        }
+        @keyframes pillGlow {
+            0%, 100% { box-shadow: var(--shadow-inset); }
+            50% { box-shadow: inset 2px 2px 6px rgba(255, 143, 163, 0.15), inset -2px -2px 6px #FFFFFF, 0 0 12px rgba(255, 179, 193, 0.3); }
+        }
+
+        /* Download Section - Horizontal Alignment */
+        .download-area {
+            padding: 36px 24px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--sakura) 0%, var(--sakura-dark) 100%);
+            color: white;
+            text-decoration: none;
+            padding: 16px 42px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 24px rgba(255, 143, 163, 0.35);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            min-width: 260px;
+            animation: pulseBtn 2.5s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .btn:hover::after { opacity: 1; }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 28px rgba(255, 143, 163, 0.45);
+            border-color: white;
+            animation: none;
+        }
+        @keyframes pulseBtn {
+            0%, 100% { box-shadow: 0 8px 24px rgba(255, 143, 163, 0.35); }
+            50% { box-shadow: 0 8px 30px rgba(255, 143, 163, 0.5), 0 0 0 4px rgba(255, 179, 193, 0.2); }
+        }
+
+        .warn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background: var(--sakura-light);
+            padding: 10px 22px;
+            border-radius: 50px;
+            white-space: nowrap;
+            margin-top: 0;
+            animation: warnShimmer 4s ease-in-out infinite;
+        }
+        @keyframes warnShimmer {
+            0%, 100% { background: var(--sakura-light); }
+            50% { background: #ffeef1; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 34px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            animation: footerFade 5s ease-in-out infinite;
+        }
+        @keyframes footerFade {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 24px 14px; }
+            h1 { font-size: 1.9rem; }
+            .k-card { padding: 20px 16px; }
+            .steps, .features { grid-template-columns: 1fr; }
+            .download-area { flex-direction: column; gap: 14px; }
+            .btn { padding: 15px 36px; font-size: 1rem; min-width: 240px; }
+            .warn { font-size: 0.82rem; padding: 9px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sakura Petals -->
+    <div class="sakura-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <!-- Twinkling Stars -->
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+
+    <div class="wrap">
+        <header>
+            <h1>PowerMonitor 🌸</h1>
+            <p class="tagline">Честный мониторинг энергии в реальном времени</p>
+        </header>
+
+        <!-- Cute Animated Cat -->
+        <div class="cat-wrapper">
+            <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Body -->
+                <ellipse cx="60" cy="85" rx="35" ry="28" fill="#FFE5EA"/>
+                <!-- Head -->
+                <circle cx="60" cy="50" r="28" fill="#FFF0F3"/>
+                <!-- Ears -->
+                <path d="M 38 35 L 30 12 L 52 28 Z" fill="#FFB3C1"/>
+                <path d="M 82 35 L 90 12 L 68 28 Z" fill="#FFB3C1"/>
+                <path d="M 41 32 L 36 18 L 48 26 Z" fill="#FFE5EA"/>
+                <path d="M 79 32 L 84 18 L 72 26 Z" fill="#FFE5EA"/>
+                <!-- Eyes -->
+                <circle cx="50" cy="48" r="6" fill="#5A454D"/>
+                <circle cx="70" cy="48" r="6" fill="#5A454D"/>
+                <circle cx="52" cy="46" r="2.5" fill="white"/>
+                <circle cx="72" cy="46" r="2.5" fill="white"/>
+                <!-- Nose -->
+                <path d="M 57 56 L 63 56 L 60 60 Z" fill="#FF8FA3"/>
+                <!-- Mouth -->
+                <path d="M 60 60 Q 56 64 53 61" stroke="#5A454D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M 60 60 Q 64 64 67 61" stroke="#5A454D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <!-- Blush -->
+                <ellipse cx="42" cy="55" rx="5" ry="3" fill="#FFB3C1" opacity="0.5"/>
+                <ellipse cx="78" cy="55" rx="5" ry="3" fill="#FFB3C1" opacity="0.5"/>
+                <!-- Waving Paw -->
+                <g class="cat-paw">
+                    <ellipse cx="88" cy="42" rx="8" ry="6" fill="#FFF0F3" stroke="#FFB3C1" stroke-width="2"/>
+                    <circle cx="92" cy="38" r="3" fill="#FFB3C1"/>
+                </g>
+                <!-- Tail -->
+                <path d="M 30 78 Q 18 72 15 82 Q 13 88 20 90" stroke="#FFB3C1" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <section class="k-card">
+            <h2>🎀 Что умеет программа</h2>
+            <div class="features">
+                <div class="feat">
+                    <strong>🌺 Честные ватты</strong>
+                    Читает датчики напрямую через LibreHardwareMonitor. Показывает реальное потребление CPU, GPU, RAM и накопителей прямо сейчас.
+                </div>
+                <div class="feat">
+                    <strong>🌺 Подбор БП</strong>
+                    Автоматически считает рекомендуемую мощность блока питания с запасом 25% и учётом КПД 85%. Округляет до ближайшего стандарта.
+                </div>
+                <div class="feat">
+                    <strong>🌺 Лёгкая работа</strong>
+                    Не грузит процессор (<1%), ест ~15 МБ ОЗУ. Работает тихо в фоне. Запустил → посмотрел → закрыл.
+                </div>
+            </div>
+        </section>
+
+        <section class="k-card">
+            <h2>🎀 Как запустить</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-icon">💟</span>
+                    <strong>Скачай файл</strong>
+                    <span>Нажми кнопку ниже, сохрани .exe</span>
+                </div>
+                <div class="step">
+                    <span class="step-icon">💟</span>
+                    <strong>Запусти от админа</strong>
+                    <span>ПКМ → «Запуск от имени администратора»</span>
+                </div>
+                <div class="step">
+                    <span class="step-icon">💟</span>
+                    <strong>Смотри цифры</strong>
+                    <span>Программа сразу покажет нагрузку и подберёт БП</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="k-card">
+            <h2>🎀 Вопросы</h2>
+            <div class="faq-item">
+                <div class="faq-q">🍨 Почему нужен администратор?</div>
+                <div class="faq-a">Без прав доступа программа не сможет читать аппаратные датчики материнской платы и видеокарты.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">🍨 Это безопасно?</div>
+                <div class="faq-a">Да. Код открытый, написан на чистом C# (WinForms). Никакой телеметрии, рекламы или скрытых процессов.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">🍨 Грузит систему?</div>
+                <div class="faq-a">Почти нет. Потребление минимально. Работает тихо в фоне, не мешает играм и работе.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">🍨 Как считается БП?</div>
+                <div class="faq-a">Суммируется текущее потребление всех компонентов, добавляется запас 25% и учитывается КПД 85%. Результат округляется до ближайшего стандартного номинала.</div>
+            </div>
+            <div class="tech-pill">Windows 10/11 x64 · .NET 6 · ~14 МБ</div>
+        </section>
+
+        <section class="k-card download-area">
+            <a href="PowerMonitor.exe" class="btn" download>Скачать программу</a>
+            <p class="warn"> Не забудь запустить от имени администратора</p>
+        </section>
+
+        <footer>
+            Сделано с заботой 💗 | 2026
+        </footer>
+    </div>
+</body>
+</html>
